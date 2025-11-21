@@ -1,10 +1,12 @@
 services:
   redis:
     image: redislabs/redismod
+    container_name: myredisflask
     ports:
       - '6379:6379'
   web:
     image: gfalbarracinr/flask-redis:v1
+    container_name: myflask 
     stop_signal: SIGINT
     ports:
       - '8000:8000'
